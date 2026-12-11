@@ -1,0 +1,46 @@
+flowchart TD
+    N1["Intent: E1 D3 and D6 · SC-2027-02 · 5 Feb 2027 (KYC-1 ruling 12 Feb)"]
+    N2["Specification: E11 SPEC-KYC-07 v1.2 · approved 4 Mar 2027"]
+    N3["Plan: E1 D6 propose tier · 5 Feb 2027"]
+    S1["Side branch A: SWF-233 ticket · 28 Jul 2027 (outside spec)"]
+    N4["Build: E9 PR #482 (FL-AC) · 2 Aug 2027"]
+    S2["Side branch B: E10 CHG-1127 threshold ≤35 · 16 Aug 2027 (outside spec)"]
+    N5["Outside spec, not a chain break: E6 DocuSense v5.0 · 9 Aug 2027"]
+    N6["Build: E2 manifest RC-MUM-2027-09 · 3 Sep 2027"]
+    N7["Evaluation: E3 MRM VR-2027-031 (v2.3, ≤30) · 27 Aug 2027"]
+    N8["Evaluation: E4 QA-2027-14 (v2.4) · 2 Sep 2027"]
+    N9["Evaluation: E5 shadow run SR-MUM-01 (v2.3) · 25 Aug 2027"]
+    N10["Review: E8 CHG-1180 CAB · 1 Sep, updated 3 Sep 2027"]
+    N11["Deploy: E8 Go/No-Go Thu 9 Sep; go-live Mon 13 Sep 06:00 IST"]
+    S1 -->|"B1 outside spec: asks for automatic close"| N4
+    N2 -->|"B3 closure by software (E1 D3 vs E9)"| N4
+    N2 -->|"B4 24 h escalation vs 48 h auto-close"| N4
+    N3 -->|"B5 closure change without SC approval (D6)"| N4
+    N1 -->|"match: no closure, one click"| N2
+    N1 -->|"match: propose tier"| N3
+    S2 -->|"B2 threshold 30 to 35; MRM not notified"| N6
+    N4 -->|"match: build carries PR #482"| N6
+    N5 -->|"no TPRM-4 for v5.0 (context only)"| N6
+    N7 -->|"B6 v2.3 validation vs v2.4 manifest"| N6
+    N6 -->|"B8 TS-Q4 98.6% replaces TS-T1 98%; no FL-AC test"| N8
+    N8 -->|"QA PASS 412 of 415"| N10
+    N9 -->|"B9 auto-close never exercised"| N7
+    N7 -->|"B7 v2.3 VR attached to v2.4 change"| N10
+    N10 -->|"B10 Compliance deemed approved; DPO N/A"| N11
+    N6 -->|"CHG-1180 raised for v2.4"| N10
+    classDef n fill:#ffffff,stroke:#1f4e5a,stroke-width:1px,color:#111111
+    classDef s fill:#f2f2f2,stroke:#7f7f7f,stroke-dasharray:4 3,color:#111111
+    class N1 n
+    class N2 n
+    class N3 n
+    class S1 s
+    class N4 n
+    class S2 s
+    class N5 s
+    class N6 n
+    class N7 n
+    class N8 n
+    class N9 n
+    class N10 n
+    class N11 n
+    linkStyle 0,1,2,3,6,9,10,12,13,14 stroke:#d00000,stroke-width:3px,color:#d00000
